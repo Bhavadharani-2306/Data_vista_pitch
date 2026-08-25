@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHARK TANK – Business Pitch Challenge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark-theme">
+
+  <!-- Simple Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-text">
+        <h1 class="main-title">SHARK TANK</h1>
+        <p class="sub-title">Business Pitch Challenge</p>
+      </div>
+
+      <button id="resetSessionBtn" class="btn-text-danger" title="Reset Session">
+        Reset
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-content">
+
+    <!-- CARD SELECTION SCREEN -->
+    <section id="arenaSection" class="arena-section">
+      <div class="arena-header">
+        <p class="instruction-text">Select a card to reveal your business challenge.</p>
+      </div>
+
+      <!-- Mystery Cards Grid -->
+      <div class="cards-grid" id="cardsGrid">
+        <!-- Dynamically Generated Mystery Cards -->
+      </div>
+    </section>
+
+    <!-- SHUFFLE & REVEAL ANIMATION STAGE -->
+    <div id="shuffleOverlay" class="shuffle-overlay hidden">
+      <div class="shuffle-stage">
+        <div class="shuffle-title">Shuffling Challenge Cards...</div>
+        <div class="shuffle-cards-container" id="shuffleCardsContainer">
+          <!-- Dynamic shuffling animated deck cards -->
+        </div>
+      </div>
+    </div>
+
+    <!-- REVEALED PROBLEM & TIMER SECTION -->
+    <section id="problemSection" class="problem-section hidden">
+      <div class="problem-card">
+        
+        <div class="event-badge">SHARK TANK &ndash; BUSINESS CHALLENGE</div>
+
+        <h2 class="problem-title" id="problemTitle">Problem Title</h2>
+
+        <div class="content-block">
+          <h3 class="block-label">Problem Statement:</h3>
+          <p class="block-text" id="problemStatement">Clear and short business problem statement</p>
+        </div>
+
+        <div class="content-block">
+          <h3 class="block-label">Your Task:</h3>
+          <p class="block-text" id="problemTask">What the participants need to solve</p>
+        </div>
+
+        <div class="content-block">
+          <h3 class="block-label">YOUR PITCH MUST COVER:</h3>
+          <ol class="pitch-list">
+            <li><strong>1. Problem Understanding</strong> &mdash; Identify and explain the core business problem.</li>
+            <li><strong>2. Root Cause Analysis</strong> &mdash; Analyze the possible reasons behind the problem.</li>
+            <li><strong>3. Proposed Solution</strong> &mdash; Suggest a practical and effective business solution.</li>
+            <li><strong>4. Feasibility & Implementation</strong> &mdash; Explain how the solution can realistically be implemented.</li>
+            <li><strong>5. Expected Impact</strong> &mdash; Explain the expected positive impact of the solution on the business.</li>
+          </ol>
+        </div>
+
+        <div class="timer-section">
+          <div class="timer-display-row">
+            <span class="timer-label">Preparation Time:</span>
+            <span id="timerDisplay" class="timer-digits">10:00</span>
+          </div>
+
+          <div class="timer-actions">
+            <button id="toggleTimerBtn" class="btn btn-gold">
+              <span id="timerBtnText">START TIMER</span>
+            </button>
+            <button id="resetTimerBtn" class="btn btn-outline">RESET TIMER</button>
+            <button id="nextTeamBtn" class="btn btn-accent">NEXT TEAM</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ALL PROBLEMS COMPLETED CELEBRATION SCREEN -->
+    <section id="completedSection" class="completed-section hidden">
+      <div class="completed-card text-center">
+        <h2 class="completed-title">ALL CHALLENGES COMPLETED!</h2>
+        <p class="completed-text">All business pitch problems have been successfully drawn and pitched by competing teams.</p>
+        <button id="restartSessionBtn" class="btn btn-gold">START NEW SESSION</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CONFIRMATION MODAL -->
+  <div id="confirmModal" class="modal-overlay hidden" aria-modal="true" role="dialog">
+    <div class="modal-card">
+      <h3 class="modal-title" id="modalTitle">Confirm Action</h3>
+      <p class="modal-message" id="modalMessage">Are you sure you want to mark this problem as used and select the next team's card?</p>
+      <div class="modal-actions">
+        <button id="modalCancelBtn" class="btn btn-outline">Cancel</button>
+        <button id="modalConfirmBtn" class="btn btn-gold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+/* ==========================================================================
+   SHARK TANK – BUSINESS PITCH CHALLENGE
+   Minimal & Professional College Event Interface
+   ========================================================================== */
+
+/* --- Custom Properties & Tokens --- */
+:root {
+  --bg-dark: #120508;
+  --bg-card: #1f080e;
+  --bg-card-hover: #2d0c15;
+  
+  --gold-accent: #d4af37;
+  --gold-bright: #f0c952;
+  
+  --text-primary: #ffffff;
+  --text-secondary: #d1c7cc;
+  --text-muted: #998a91;
+
+  --accent-red: #d93845;
+  
+  --font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --border-subtle: rgba(212, 175, 55, 0.25);
+  --border-strong: #d4af37;
+}
+
+/* --- Base & Reset --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: var(--font-family);
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* --- Header --- */
+.app-header {
+  background-color: rgba(18, 5, 8, 0.95);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 20px 32px;
+}
+
+.header-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-text .main-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--gold-accent);
+  text-transform: uppercase;
+}
+
+.brand-text .sub-title {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.btn-text-danger {
+  background: transparent;
+  border: 1px solid rgba(217, 56, 69, 0.4);
+  color: #f28b94;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-text-danger:hover {
+  background: rgba(217, 56, 69, 0.15);
+  border-color: var(--accent-red);
+  color: #ffffff;
+}
+
+/* --- Main Layout --- */
+.main-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+/* --- CARD SELECTION SCREEN --- */
+.arena-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.instruction-text {
+  font-size: 1.25rem;
+  color: var(--gold-bright);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Mystery Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.card-item {
+  height: 240px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 16px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-item:hover:not(.disabled) .card-inner {
+  transform: translateY(-4px);
+  border-color: var(--gold-accent);
+  background: var(--bg-card-hover);
+}
+
+.card-item.disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+  filter: grayscale(0.8);
+}
+
+.card-header-tag {
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  color: var(--gold-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.mystery-symbol {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--gold-bright);
+  margin: auto 0;
+}
+
+.card-footer-info {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.card-category-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.used-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--accent-red);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 3px;
+  letter-spacing: 1px;
+}
+
+/* --- SHUFFLE OVERLAY --- */
+.shuffle-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(18, 5, 8, 0.95);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shuffle-stage {
+  text-align: center;
+}
+
+.shuffle-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin-bottom: 24px;
+}
+
+.shuffle-cards-container {
+  position: relative;
+  height: 200px;
+  width: 150px;
+  margin: 0 auto;
+}
+
+.shuffling-card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--gold-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: var(--gold-bright);
+  transition: all 0.25s ease;
+}
+
+/* --- PROBLEM REVEAL SECTION (CLEAN SINGLE COLUMN) --- */
+.problem-section {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.problem-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 40px;
+}
+
+.event-badge {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--gold-accent);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.problem-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 28px;
+  line-height: 1.3;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 16px;
+}
+
+.content-block {
+  margin-bottom: 28px;
+}
+
+.block-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold-accent);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.block-text {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Numbered Pitch Guidelines List */
+.pitch-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.pitch-list li {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  padding-left: 8px;
+}
+
+.pitch-list li strong {
+  color: var(--gold-bright);
+  margin-right: 6px;
+}
+
+/* Timer & Action Bar */
+.timer-section {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.timer-display-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.timer-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.timer-digits {
+  font-size: 2.4rem;
+  font-weight: 800;
+  font-family: 'Courier New', monospace;
+  color: var(--gold-bright);
+  letter-spacing: 2px;
+}
+
+.timer-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  text-transform: uppercase;
+}
+
+.btn-gold {
+  background-color: var(--gold-accent);
+  color: #120508;
+}
+
+.btn-gold:hover {
+  background-color: var(--gold-bright);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--gold-accent);
+  color: var(--gold-accent);
+}
+
+.btn-outline:hover {
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--gold-bright);
+}
+
+.btn-accent {
+  background-color: var(--accent-red);
+  color: #ffffff;
+}
+
+.btn-accent:hover {
+  background-color: #b82834;
+}
+
+/* --- COMPLETED SECTION --- */
+.completed-section {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.completed-title {
+  font-size: 2rem;
+  color: var(--gold-bright);
+  margin-bottom: 12px;
+}
+
+.completed-text {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+/* --- MODAL DIALOG --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  max-width: 420px;
+  width: 90%;
+  padding: 28px;
+  text-align: center;
+}
+
+.modal-title {
+  font-size: 1.2rem;
+  color: var(--gold-bright);
+  margin-bottom: 12px;
+}
+
+.modal-message {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* --- UTILITY CLASSES --- */
+.hidden {
+  display: none !important;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .problem-card {
+    padding: 24px;
+  }
+  .problem-title {
+    font-size: 1.75rem;
+  }
+  .timer-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .timer-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
