@@ -6,7 +6,7 @@
   <title>SHARK TANK – Business Pitch Challenge</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="dark-theme">
+<body>
 
   <!-- Simple Header -->
   <header class="app-header">
@@ -28,12 +28,22 @@
     <!-- CARD SELECTION SCREEN -->
     <section id="arenaSection" class="arena-section">
       <div class="arena-header">
-        <p class="instruction-text">Select a card to reveal your business challenge.</p>
+        <p class="instruction-text">Select a sector to view cards, then pick a card to reveal your challenge.</p>
+        
+        <!-- Sector / Category Filter Chips -->
+        <div class="category-filters" id="categoryFilters">
+          <button class="filter-btn active" data-category="Retail & E-commerce">Retail & E-commerce</button>
+          <button class="filter-btn" data-category="Healthcare">Healthcare</button>
+          <button class="filter-btn" data-category="Finance & Banking">Finance & Banking</button>
+          <button class="filter-btn" data-category="Transportation & Logistics">Transportation & Logistics</button>
+          <button class="filter-btn" data-category="Marketing & Customer Analytics">Marketing & Analytics</button>
+          <button class="filter-btn" data-category="Sustainability & Environment">Sustainability</button>
+        </div>
       </div>
 
       <!-- Mystery Cards Grid -->
       <div class="cards-grid" id="cardsGrid">
-        <!-- Dynamically Generated Mystery Cards -->
+        <!-- Dynamically Generated Mystery Cards for Selected Sector -->
       </div>
     </section>
 
